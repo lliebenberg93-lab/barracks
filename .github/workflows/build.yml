@@ -1,4 +1,4 @@
-name: Build
+name: Build and deploy                      # NEW: renamed
 
 on: push
 
@@ -22,3 +22,21 @@ jobs:
 
       - run: npm ci
       - run: npm run build
+
+      - uses: actions/upload-pages-artifact@v4   # NEW
+        with:                                    # NEW
+          path: dist                             # NEW
+
+  deploy:                                        # NEW (whole job)
+    needs: build
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
