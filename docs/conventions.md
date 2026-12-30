@@ -48,7 +48,7 @@ Rules that keep Blender and the code in sync. Change a rule here first, then in 
 - Scale: 1 Blender unit = 1 m, unchanged.
 - Truck body `shell_truck`: 5.5 m long (X), 2.3 m wide (Y), 2.8 m high (Z). The long front side (-Y) is open. The truck's floor sits at Z = 0.5. Origin at the world origin.
 - Ground `shell_ground`: a 12 x 8 m plane at Z = 0.
-- The open side is the service side: customers queue in front of it, and the camera looks in through it.
+- The open side is the service side: the courier collects in front of it, and the camera looks in through it.
 - Menu and specials boards are A-frame boards standing on the ground, not wall panels.
 - Station objects are named `obj_<station>`, exactly as in `docs/stations.md`:
   - `obj_supplier_van`
@@ -59,7 +59,7 @@ Rules that keep Blender and the code in sync. Change a rule here first, then in 
   - `obj_topping_station`
   - `obj_oven`
   - `obj_pass_window`
-  - `obj_customer_queue`
+  - `obj_courier`
   - `obj_menu_board`
   - `obj_specials_board`
   - `obj_clipboard`

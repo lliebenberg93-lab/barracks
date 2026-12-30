@@ -14,7 +14,7 @@ Each station in the pizza truck stands for a data engineering concept. The objec
 | Topping station | obj_topping_station | Enrichment and joins | TODO | planned |
 | Oven | obj_oven | Compute: batch vs stream transformations | TODO | planned |
 | Pass window | obj_pass_window | Serving layer (gold) | TODO | planned |
-| Customer queue | obj_customer_queue | Consumers and dashboards | TODO | planned |
+| Delivery courier | obj_courier | Batch delivery to consumers and dashboards | TODO | planned |
 | Menu board | obj_menu_board | About, skills, contact (the CV) | CV content | planned |
 | Specials board | obj_specials_board | Featured projects | TODO | planned |
 | Clipboard | obj_clipboard | Orchestration and monitoring | TODO | planned |
