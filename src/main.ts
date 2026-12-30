@@ -43,12 +43,16 @@ const kitchenLight = new THREE.PointLight(0xffcc99, 14, 7);
 kitchenLight.position.set(0, 2.9, 0.4);
 scene.add(kitchenLight);
 
-// Load the Blender room. BASE_URL keeps the path correct under /barracks/ on GitHub Pages.
+// Filled in once the model has loaded
+let hologram: THREE.Object3D | undefined;
+
+// Load the Blender truck. BASE_URL keeps the path correct under /barracks/ on GitHub Pages.
 const loader = new GLTFLoader();
 loader.load(
   `${import.meta.env.BASE_URL}models/truck.glb`,
   (gltf) => {
     scene.add(gltf.scene);
+    hologram = gltf.scene.getObjectByName('furn_holo_pizza');
     gltf.scene.traverse((obj) => {
       if (obj.name) console.log(obj.type, obj.name);
     });
@@ -63,7 +67,8 @@ window.addEventListener('resize', () => {
   renderer.setSize(window.innerWidth, window.innerHeight);
 });
 
-renderer.setAnimationLoop(() => {
+renderer.setAnimationLoop((time) => {
+  if (hologram) hologram.rotation.y = time * 0.0008; // time is in milliseconds
   controls.update(); // required for damping
   renderer.render(scene, camera);
 });
