@@ -28,11 +28,8 @@ controls.minAzimuthAngle = -Math.PI / 3;         // stay on the open-wall side:
 controls.maxAzimuthAngle = Math.PI / 3;          //   +/-60 degrees left and right
 controls.update();
 
-// Lights: flat fill plus a "sun"
+// Lights: dim blue night fill, cyan from the left, magenta from the right, warm in the kitchen
 scene.add(new THREE.HemisphereLight(0x5a78c8, 0x140a1e, 1.2));
-const sun = new THREE.DirectionalLight(0xffffff, 2);
-sun.position.set(3, 5, 4);
-scene.add(sun);
 
 const cyanLight = new THREE.DirectionalLight(0x73b2ff, 1.6);
 cyanLight.position.set(-6, 6, 7);
