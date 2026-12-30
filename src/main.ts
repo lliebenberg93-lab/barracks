@@ -4,11 +4,11 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import './style.css';
 
 const scene = new THREE.Scene();
-scene.background = new THREE.Color(0x111111);
+scene.background = new THREE.Color(0x05060d);
 
 // Camera on the +Z side looking in through the open wall
-const camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 0.1, 100);
-camera.position.set(0, 1.6, 5);
+const camera = new THREE.PerspectiveCamera(45, window.innerWidth / window.innerHeight, 0.1, 100);
+camera.position.set(-4, 3.8, 12);
 
 const renderer = new THREE.WebGLRenderer({ antialias: true });
 renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2)); // cap for mobile performance
@@ -17,11 +17,11 @@ document.body.appendChild(renderer.domElement);
 
 // Orbit controls: drag to look around, wheel/pinch to zoom
 const controls = new OrbitControls(camera, renderer.domElement);
-controls.target.set(0, 1.0, 0);                  // the point the camera orbits around
+controls.target.set(0, 1.9, 0);               // the point the camera orbits around
 controls.enableDamping = true;                   // smooth coasting after you let go
 controls.enablePan = false;                      // no sliding sideways out of the room
-controls.minDistance = 2.5;                      // closest zoom
-controls.maxDistance = 6;                        // furthest zoom
+controls.minDistance = 5;                    // closest zoom
+controls.maxDistance = 18;                     // furthest zoom
 controls.minPolarAngle = 0.3;                    // can't go straight over the top
 controls.maxPolarAngle = Math.PI / 2;            // can't drop below the target's height
 controls.minAzimuthAngle = -Math.PI / 3;         // stay on the open-wall side:
@@ -29,15 +29,27 @@ controls.maxAzimuthAngle = Math.PI / 3;          //   +/-60 degrees left and rig
 controls.update();
 
 // Lights: flat fill plus a "sun"
-scene.add(new THREE.AmbientLight(0xffffff, 1.5));
+scene.add(new THREE.HemisphereLight(0x5a78c8, 0x140a1e, 1.2));
 const sun = new THREE.DirectionalLight(0xffffff, 2);
 sun.position.set(3, 5, 4);
 scene.add(sun);
 
+const cyanLight = new THREE.DirectionalLight(0x73b2ff, 1.6);
+cyanLight.position.set(-6, 6, 7);
+scene.add(cyanLight);
+
+const magentaLight = new THREE.DirectionalLight(0xff3380, 1.2);
+magentaLight.position.set(7, 5, 3);
+scene.add(magentaLight);
+
+const kitchenLight = new THREE.PointLight(0xffcc99, 14, 7);
+kitchenLight.position.set(0, 2.9, 0.4);
+scene.add(kitchenLight);
+
 // Load the Blender room. BASE_URL keeps the path correct under /barracks/ on GitHub Pages.
 const loader = new GLTFLoader();
 loader.load(
-  `${import.meta.env.BASE_URL}models/room.glb`,
+  `${import.meta.env.BASE_URL}models/truck.glb`,
   (gltf) => {
     scene.add(gltf.scene);
     gltf.scene.traverse((obj) => {
@@ -45,7 +57,7 @@ loader.load(
     });
   },
   undefined,
-  (error) => console.error('Failed to load room.glb', error),
+  (error) => console.error('Failed to load truck.glb', error),
 );
 
 window.addEventListener('resize', () => {
