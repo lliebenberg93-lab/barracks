@@ -12,8 +12,8 @@ jobs:
 
       - name: Check LFS files are real, not pointers
         run: |
-          ls -l public/models/room.glb
-          head -c 4 public/models/room.glb | grep -q glTF
+          ls -l public/models/truck.glb
+          head -c 4 public/models/truck.glb | grep -q glTF
 
       - uses: actions/setup-node@v5
         with:
