@@ -49,7 +49,7 @@ Rules that keep Blender and the code in sync. Change a rule here first, then in 
 - Truck body `shell_truck`: 5.5 m long (X), 2.3 m wide (Y), 2.8 m high (Z). The long front side (-Y) is open. The truck's floor sits at Z = 0.5. Origin at the world origin.
 - Ground `shell_ground`: a 12 x 8 m plane at Z = 0.
 - The open side is the service side: the courier collects in front of it, and the camera looks in through it.
-- Menu and specials boards are A-frame boards standing on the ground, not wall panels.
+- The menu board is an A-frame board on the ground. The specials board is a neon billboard beside the cab.
 - Station objects are named `obj_<station>`, exactly as in `docs/stations.md`:
   - `obj_supplier_van`
   - `obj_fridge`
@@ -65,3 +65,5 @@ Rules that keep Blender and the code in sync. Change a rule here first, then in 
   - `obj_clipboard`
   - `obj_reserved_1`, `obj_reserved_2` (free slots, not modelled yet)
 - Non-interactive extras (wheels, decoration) use `furn_<name>`.
+- The road material `mat_road` has two small textures (tar grain and wetness), packed inside the .blend. Export with Images set to JPEG, quality 85.
+- Pieces that the code moves along the line use `anim_<name>`: `anim_crate` (carried by its child `anim_drone`), `anim_dough`, `anim_pizza_raw`, `anim_pizza_baked`, `anim_box`. In Blender, each one rests at its own stop, with its origin at its base.
