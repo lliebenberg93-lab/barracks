@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { createPuddles } from './wetRoad';
+import { createHover } from './hover';
 import './style.css';
 
 const scene = new THREE.Scene();
@@ -47,6 +48,8 @@ scene.add(kitchenLight);
 // Filled in once the model has loaded
 let hologram: THREE.Object3D | undefined;
 
+let updateHover: (() => void) | undefined;
+
 // Load the Blender truck. BASE_URL keeps the path correct under /barracks/ on GitHub Pages.
 const loader = new GLTFLoader();
 loader.load(
@@ -54,6 +57,7 @@ loader.load(
   (gltf) => {
     scene.add(gltf.scene);
     hologram = gltf.scene.getObjectByName('furn_holo_pizza');
+    updateHover = createHover(camera, renderer.domElement, gltf.scene);
     gltf.scene.traverse((obj) => {
       if (obj instanceof THREE.Mesh && obj.material.name === 'mat_puddle') {
         scene.add(createPuddles(obj));
@@ -76,5 +80,6 @@ window.addEventListener('resize', () => {
 renderer.setAnimationLoop((time) => {
   if (hologram) hologram.rotation.y = time * 0.0008; // time is in milliseconds
   controls.update(); // required for damping
+  updateHover?.();
   renderer.render(scene, camera);
 });
