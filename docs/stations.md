@@ -16,7 +16,7 @@ Each station in the pizza truck stands for a data engineering concept. The objec
 | Pass window | obj_pass_window | Serving layer (gold) | TODO | planned |
 | Delivery courier | obj_courier | Batch delivery to consumers and dashboards | TODO | planned |
 | Menu board | obj_menu_board | About, skills, contact (the CV) | CV content | planned |
-| Specials board | obj_specials_board | Featured projects | TODO | planned |
+| Specials billboard | obj_specials_board | Featured projects | TODO | planned |
 | Clipboard | obj_clipboard | Orchestration and monitoring | TODO | planned |
 | (reserved) | obj_reserved_1 | Free slot for a future idea | n/a | reserved |
 | (reserved) | obj_reserved_2 | Free slot for a future idea | n/a | reserved |
