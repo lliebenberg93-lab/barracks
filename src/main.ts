@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-import { createWetRoad } from './wetRoad';
+import { createPuddles } from './wetRoad';
 import './style.css';
 
 const scene = new THREE.Scene();
@@ -55,8 +55,8 @@ loader.load(
     scene.add(gltf.scene);
     hologram = gltf.scene.getObjectByName('furn_holo_pizza');
     gltf.scene.traverse((obj) => {
-      if (obj instanceof THREE.Mesh && obj.material.name === 'mat_road') {
-        scene.add(createWetRoad(obj.material.roughnessMap));
+      if (obj instanceof THREE.Mesh && obj.material.name === 'mat_puddle') {
+        scene.add(createPuddles(obj));
       }
     });
     gltf.scene.traverse((obj) => {
