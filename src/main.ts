@@ -3,6 +3,7 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { createPuddles } from './wetRoad';
 import { createHover } from './hover';
+import { createPanel } from './panel';
 import './style.css';
 
 const scene = new THREE.Scene();
@@ -45,6 +46,8 @@ const kitchenLight = new THREE.PointLight(0xffcc99, 14, 7);
 kitchenLight.position.set(0, 2.9, 0.4);
 scene.add(kitchenLight);
 
+const panel = createPanel();
+
 // Filled in once the model has loaded
 let hologram: THREE.Object3D | undefined;
 
@@ -57,7 +60,7 @@ loader.load(
   (gltf) => {
     scene.add(gltf.scene);
     hologram = gltf.scene.getObjectByName('furn_holo_pizza');
-    updateHover = createHover(camera, renderer.domElement, gltf.scene);
+    updateHover = createHover(camera, renderer.domElement, gltf.scene, panel.open);
     gltf.scene.traverse((obj) => {
       if (obj instanceof THREE.Mesh && obj.material.name === 'mat_puddle') {
         scene.add(createPuddles(obj));
