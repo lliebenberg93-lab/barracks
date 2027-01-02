@@ -68,12 +68,18 @@ export function createHover(
     for (const hit of raycaster.intersectObject(model, true)) {
       let object: THREE.Object3D | null = hit.object;
       let ignore = false;
+      let found: Station | undefined;
       while (object) {
-        const station = byName.get(object.name);
-        if (station) return station;
+        if (!object.visible) { // the ray also hits hidden things, such as the courier before an order
+          ignore = true;
+          found = undefined;
+          break;
+        }
+        found ??= byName.get(object.name);
         if (object.name.startsWith('anim_')) ignore = true; // moving pieces don't block the mouse
         object = object.parent;
       }
+      if (found) return found;
       if (!ignore) return undefined; // something else is in front
     }
     return undefined;

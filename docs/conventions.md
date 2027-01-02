@@ -67,3 +67,22 @@ Rules that keep Blender and the code in sync. Change a rule here first, then in 
 - Non-interactive extras (wheels, decoration) use `furn_<name>`.
 - The road material `mat_road` has two small textures (tar grain and wetness), packed inside the .blend. Export with Images set to JPEG, quality 85.
 - Pieces that the code moves along the line use `anim_<name>`: `anim_crate` (carried by its child `anim_drone`), `anim_dough`, `anim_pizza_raw`, `anim_pizza_baked`, `anim_box`. In Blender, each one rests at its own stop, with its origin at its base.
+
+## Moving parts (`anim_`)
+
+Parts the code moves. The origin is the point the part turns around or rests on. Movement is in `src/parts.ts`, timing in `src/steps.ts`.
+
+| Name | What it is | Movement |
+|---|---|---|
+| `anim_crate`, `anim_drone` | Delivery drone with its crate | Flies to the fridge and back |
+| `anim_ticket` | The one order ticket | Hidden until an order is placed |
+| `anim_fridge_door` | Glass door, hinge on the left | Turns about the vertical axis |
+| `anim_belt_arrows` | Arrows on `furn_conveyor` | Slides 0.24 m, then repeats |
+| `anim_dough`, `anim_rolling_pin` | Prep step | Pin rolls, dough flattens |
+| `anim_arm_base`, `anim_arm_lower`, `anim_arm_upper`, `anim_arm_hand` | Robot arm, each part a child of the one before | Base turns, the rest bend |
+| `anim_pizza_raw`, `anim_pizza_baked` | Pizza before and after the oven | Swapped inside the oven |
+| `anim_top_margherita`, `anim_top_bacon`, `anim_top_hawaiian` | Toppings, one set per pizza | Follow the pizza |
+| `anim_box`, `anim_box_lid` | Pizza box, hinge at the back | Lid closes, box goes to the courier |
+
+- The crate, ticket, pin and box return to where they rest in Blender. The code sets the positions of the dough, pizzas and toppings.
+- To add a pizza: model its toppings as `anim_top_<name>`, export, then add an entry to `src/pizzas.ts`.

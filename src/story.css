@@ -1,0 +1,90 @@
+/* Bubbles that point at something in the scene */
+.bubble {
+  position: fixed;
+  left: 0;
+  top: 0;
+  transform: translate(var(--x), var(--y));
+  z-index: 2;
+  box-sizing: border-box;
+  padding: 18px 20px;
+  background: #070914;
+  border: 2px solid #12e6ff;
+  color: #c9d8ea;
+  font: 16px/1.45 Bahnschrift, 'Segoe UI', system-ui, sans-serif;
+}
+.bubble[hidden], .story-bar[hidden] { display: none; }
+.bubble::before { /* the pointer */
+  content: '';
+  position: absolute;
+  left: -9px;
+  top: 36px;
+  width: 14px;
+  height: 14px;
+  background: inherit;
+  border: inherit;
+  border-width: 0 0 2px 2px;
+  transform: rotate(45deg);
+}
+.bubble h2 { margin: 0 0 6px; font-size: 22px; line-height: 1.2; color: #fff; }
+.bubble p { margin: 0; }
+.bubble button, .story-bar button { font: inherit; cursor: pointer; }
+
+.invite { padding: 12px 20px; background: #ffe600; border-color: #ffe600; color: #070914; }
+.invite.bubble { font-size: 18px; font-weight: bold; }
+.invite::before { top: 18px; }
+.invite:hover { background: #fff27a; border-color: #fff27a; }
+
+.menu { width: min(360px, calc(100vw - 24px)); }
+.menu .choice {
+  display: block;
+  width: 100%;
+  margin-top: 10px;
+  padding: 12px 14px;
+  border: 1px solid #3a4b6b;
+  background: none;
+  color: #a9bbd1;
+  text-align: left;
+}
+.menu .choice strong { display: block; font-size: 18px; color: #fff; }
+.menu .choice:hover, .menu .choice:focus-visible { border-color: #ffe600; background: #14182b; }
+
+.data { width: min(340px, calc(100vw - 24px)); pointer-events: none; }
+.data table { width: 100%; margin-top: 12px; border-collapse: collapse; font-size: 15px; }
+.data th, .data td { padding: 5px 10px 5px 0; border-top: 1px solid #24304a; text-align: left; white-space: pre-wrap; }
+.data th { border-top: 0; font-weight: normal; color: #12e6ff; }
+.data td { color: #fff; }
+.bubble .tag { margin-top: 10px; font-size: 14px; color: #ffe600; }
+
+.ending { left: 50%; top: auto; bottom: 32px; width: min(600px, calc(100vw - 24px)); transform: translateX(-50%); }
+.ending::before { display: none; }
+.bubble .main, .bubble .plain { margin: 14px 10px 0 0; padding: 10px 16px; border: 1px solid #12e6ff; background: none; color: #fff; }
+.bubble .main { border-color: #ffe600; background: #ffe600; color: #070914; }
+.bubble .plain:hover { background: #07303d; }
+
+/* Progress, Pause and Skip */
+.story-bar {
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  transform: translateX(-50%);
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font: 16px Bahnschrift, 'Segoe UI', system-ui, sans-serif;
+}
+.story-bar button { min-width: 84px; padding: 10px 16px; border: 1px solid #12e6ff; background: #070914; color: #fff; }
+.story-bar button:hover { background: #07303d; }
+.story-bar progress { width: 180px; height: 6px; appearance: none; border: 0; background: #24304a; }
+.story-bar progress::-webkit-progress-bar { background: #24304a; }
+.story-bar progress::-webkit-progress-value { background: #ffe600; }
+.story-bar progress::-moz-progress-bar { background: #ffe600; }
+
+@media (max-width: 700px) {
+  .data, .menu { left: 12px; right: 12px; top: auto; bottom: 84px; width: auto; transform: none; }
+  .menu { bottom: 12px; }
+  .data::before, .menu::before { display: none; }
+  .ending { bottom: 12px; }
+  .story-bar { left: 12px; right: 12px; bottom: 20px; transform: none; }
+  .story-bar progress { flex: 1; width: auto; min-width: 0; }
+}

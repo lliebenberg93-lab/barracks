@@ -41,22 +41,6 @@
   .panel { top: 45%; width: 100%; padding: 24px; border-left: 0; border-top: 2px solid #ff2fd0; }
 }
 
-/* Hide the opening text while a station is open */
+/* Hide the opening text while a station is open or an order is running */
 .intro { transition: opacity 0.3s, visibility 0.3s; }
-body:has(.panel:not([hidden])) .intro { opacity: 0; visibility: hidden; }
-
-/* Starts the tour from the opening screen */
-.intro button {
-  margin-top: 20px;
-  padding: 12px 20px;
-  border: 0;
-  background: #ffe600;
-  color: #070914;
-  font: bold 16px Bahnschrift, 'Segoe UI', system-ui, sans-serif;
-  cursor: pointer;
-  pointer-events: auto; /* the rest of the intro lets drags through */
-}
-.intro button:hover { background: #fff27a; }
-@media (max-width: 700px) {
-  .intro button { position: fixed; left: 24px; right: 24px; bottom: 28px; margin: 0; }
-}
+body.busy .intro, body:has(.panel:not([hidden])) .intro { opacity: 0; visibility: hidden; }

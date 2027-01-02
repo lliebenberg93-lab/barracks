@@ -2,12 +2,15 @@
 // To add a station: name the object in Blender, export, then add an entry here.
 type Point = [x: number, y: number, z: number]; // in metres: right, up, towards you
 
+// Where the camera stands, and what it looks at
+export type View = { from: Point; at: Point };
+
 export type Station = {
   object: string;    // object name in Blender
   label: string;     // name shown to visitors
   concept: string;   // what it stands for in a data pipeline
   status?: 'planned' | 'live'; // leave out for stations that aren't a pipeline step
-  view: { from: Point; at: Point }; // where the camera stands, and what it looks at
+  view: View;
   what: string;      // what happens here
   built?: string;    // how I built it, or how I plan to
   learned?: string;  // what I learned. Leave out until it's true
@@ -48,8 +51,8 @@ export const stations: Station[] = [
   {
     object: 'obj_topping_station', label: 'Topping station', concept: 'Joins and enrichment', status: 'planned',
     view: { from: [0.3, 2.25, 1.9], at: [0.29, 1.6, -0.6] },
-    what: 'Toppings turn a plain base into a pizza. Here, orders are joined to the menu and prices to give them meaning.',
-    built: 'Dataform models that join clean orders to menu data.',
+    what: 'Toppings turn a plain base into a pizza. Here, orders are joined to the recipes, using the item ID, to gain their toppings.',
+    built: 'Dataform models that join clean orders to recipes.',
   },
   {
     object: 'obj_oven', label: 'Oven', concept: 'Building the final tables', status: 'planned',
