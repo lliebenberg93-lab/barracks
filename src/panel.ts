@@ -2,7 +2,7 @@ import type { Station } from './stations';
 import './panel.css';
 
 // Side panel that shows one station at a time
-export function createPanel() {
+export function createPanel(onClose: () => void) {
   const panel = document.createElement('aside');
   panel.className = 'panel';
   panel.hidden = true;
@@ -17,7 +17,9 @@ export function createPanel() {
   }
 
   function close() {
+    if (panel.hidden) return;
     panel.hidden = true;
+    onClose();
   }
 
   function open(station: Station) {

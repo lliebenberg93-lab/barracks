@@ -37,3 +37,7 @@
 @media (max-width: 700px) {
   .panel { top: 45%; width: 100%; padding: 24px; border-left: 0; border-top: 2px solid #ff2fd0; }
 }
+
+/* Hide the opening text while a station is open */
+.intro { transition: opacity 0.3s; }
+body:has(.panel:not([hidden])) .intro { opacity: 0; }
