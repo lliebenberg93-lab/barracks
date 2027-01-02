@@ -5,6 +5,8 @@ import { createPuddles } from './wetRoad';
 import { createHover } from './hover';
 import { createPanel } from './panel';
 import { createFocus } from './focus';
+import { createParts, type Parts } from './parts';
+import { createStory } from './story';
 import type { Station } from './stations';
 import './style.css';
 
@@ -49,15 +51,37 @@ kitchenLight.position.set(0, 2.9, 0.4);
 scene.add(kitchenLight);
 
 const focus = createFocus(camera, controls);
-const panel = createPanel(focus.goBack, visit);
-document.querySelector('#tour')?.addEventListener('click', panel.start);
-
-function visit(station: Station) {
-  panel.open(station);
-  focus.goTo(station);
-}
+const panel = createPanel(leave, visit);
 
 // Filled in once the model has loaded
+let parts: Parts | undefined;
+let story: ReturnType<typeof createStory> | undefined;
+
+// Show a station in the side panel
+function visit(station: Station) {
+  story?.hide();
+  parts?.pose(station.object);
+  panel.open(station);
+  focus.goTo(station.view, 'panel');
+}
+
+// Close the side panel
+function leave() {
+  parts?.reset();
+  focus.goBack();
+  story?.welcome();
+}
+
+function click(station: Station) {
+  if (story?.running()) return;
+  if (station.object === 'obj_order_window') {
+    panel.close();
+    story?.openMenu();
+  } else {
+    visit(station);
+  }
+}
+
 let hologram: THREE.Object3D | undefined;
 
 let updateHover: (() => void) | undefined;
@@ -69,14 +93,13 @@ loader.load(
   (gltf) => {
     scene.add(gltf.scene);
     hologram = gltf.scene.getObjectByName('furn_holo_pizza');
-    updateHover = createHover(camera, renderer.domElement, gltf.scene, visit);
+    updateHover = createHover(camera, renderer.domElement, gltf.scene, click);
+    parts = createParts(gltf.scene);
+    story = createStory(camera, focus, parts, panel.start);
     gltf.scene.traverse((obj) => {
       if (obj instanceof THREE.Mesh && obj.material.name === 'mat_puddle') {
         scene.add(createPuddles(obj));
       }
-    });
-    gltf.scene.traverse((obj) => {
-      if (obj.name) console.log(obj.type, obj.name);
     });
   },
   undefined,
@@ -94,7 +117,8 @@ renderer.setAnimationLoop((time) => {
   const seconds = Math.min((time - lastTime) / 1000, 0.1); // time since the last frame
   lastTime = time;
   if (hologram) hologram.rotation.y = time * 0.0008; // time is in milliseconds
-  if (!focus.update(seconds)) controls.update(); // orbit, unless a station has the camera
-  updateHover?.();
+  const cameraSeconds = story?.update(seconds, time / 1000) ?? seconds;
+  if (!focus.update(cameraSeconds)) controls.update(); // orbit, unless something else has the camera
+  if (!story?.running()) updateHover?.();
   renderer.render(scene, camera);
 });
