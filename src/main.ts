@@ -49,7 +49,8 @@ kitchenLight.position.set(0, 2.9, 0.4);
 scene.add(kitchenLight);
 
 const focus = createFocus(camera, controls);
-const panel = createPanel(focus.goBack);
+const panel = createPanel(focus.goBack, visit);
+document.querySelector('#tour')?.addEventListener('click', panel.start);
 
 function visit(station: Station) {
   panel.open(station);
