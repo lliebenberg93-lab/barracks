@@ -32,6 +32,9 @@
   cursor: pointer;
 }
 .panel .button:hover { background: #07303d; }
+.panel .step { margin-bottom: 8px; color: #ffe600; }
+.panel .next { border-color: #ffe600; background: #ffe600; color: #070914; }
+.panel .next:hover { background: #fff27a; }
 
 /* On phones the panel comes up from the bottom, so the truck stays visible */
 @media (max-width: 700px) {
@@ -39,5 +42,21 @@
 }
 
 /* Hide the opening text while a station is open */
-.intro { transition: opacity 0.3s; }
-body:has(.panel:not([hidden])) .intro { opacity: 0; }
+.intro { transition: opacity 0.3s, visibility 0.3s; }
+body:has(.panel:not([hidden])) .intro { opacity: 0; visibility: hidden; }
+
+/* Starts the tour from the opening screen */
+.intro button {
+  margin-top: 20px;
+  padding: 12px 20px;
+  border: 0;
+  background: #ffe600;
+  color: #070914;
+  font: bold 16px Bahnschrift, 'Segoe UI', system-ui, sans-serif;
+  cursor: pointer;
+  pointer-events: auto; /* the rest of the intro lets drags through */
+}
+.intro button:hover { background: #fff27a; }
+@media (max-width: 700px) {
+  .intro button { position: fixed; left: 24px; right: 24px; bottom: 28px; margin: 0; }
+}
