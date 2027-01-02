@@ -15,6 +15,7 @@ export type Station = {
   built?: string;    // how I built it, or how I plan to
   learned?: string;  // what I learned. Leave out until it's true
   code?: string;     // link to the code. Leave out until it exists
+  link?: { text: string; href: string }; // button to another page of the site
 };
 
 export const stations: Station[] = [
@@ -81,7 +82,8 @@ export const stations: Station[] = [
   {
     object: 'obj_menu_board', label: 'Menu', concept: 'About me',
     view: { from: [-3.9, 1.3, 4.6], at: [-3.4, 0.8, 1.95] },
-    what: 'I am a BI engineer working with SQL, BigQuery, Dataform and Looker. My full CV is coming to this page soon.',
+    what: 'I am a BI engineer working with SQL, BigQuery, Dataform and Looker. The plain version of my CV has my experience, skills and education on one page.',
+    link: { text: 'Open my CV', href: './cv.html' },
   },
   {
     object: 'obj_specials_board', label: 'Specials', concept: 'Other projects',

@@ -1,0 +1,54 @@
+/* The plain CV page. No JavaScript, so it loads fast everywhere. */
+@font-face { font-family: Figtree; font-weight: 400; font-display: swap; src: url('./fonts/figtree-400.woff2') format('woff2'); }
+@font-face { font-family: Figtree; font-weight: 600; font-display: swap; src: url('./fonts/figtree-600.woff2') format('woff2'); }
+@font-face { font-family: Figtree; font-weight: 700; font-display: swap; src: url('./fonts/figtree-700.woff2') format('woff2'); }
+
+:root { --navy: #12264d; --blue: #1d5fd6; --tint: #eaf2ff; --line: #d5e3fb; --text: #3b4a63; }
+
+* { box-sizing: border-box; }
+body { margin: 0; background: #fff; color: var(--text); font: 17px/1.55 Figtree, 'Segoe UI', system-ui, sans-serif; }
+h1, h2, h3, p, ul, ol, dl, dd { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+a { color: var(--blue); }
+a:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
+.wrap { max-width: 860px; margin: 0 auto; padding: 0 32px; }
+
+header { background: var(--tint); padding: 64px 0 48px; color: #22355c; }
+h1 { font-size: clamp(38px, 7vw, 56px); line-height: 1.05; letter-spacing: -0.02em; color: var(--navy); }
+.role { margin-top: 8px; font-size: 24px; font-weight: 600; color: var(--blue); }
+.summary { margin-top: 20px; max-width: 42em; font-size: 19px; text-wrap: pretty; }
+.contact { display: flex; flex-wrap: wrap; gap: 4px 32px; margin-top: 18px; font-weight: 600; }
+.contact a { color: inherit; }
+.actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+.button { padding: 11px 20px; border: 2px solid var(--blue); border-radius: 8px; font-weight: 600; text-decoration: none; }
+.button:hover { background: #d8e6ff; }
+.button.main { background: var(--blue); color: #fff; }
+.button.main:hover { background: #174db0; border-color: #174db0; }
+
+main { padding-top: 48px !important; padding-bottom: 72px !important; }
+h2 { margin-bottom: 20px; font-size: 26px; line-height: 1.2; color: var(--navy); }
+h3 { font-size: 19px; line-height: 1.35; color: var(--navy); }
+h3 span { font-weight: 600; color: var(--blue); }
+
+/* Jobs: dates on the left, a line with dots, then the details */
+.job { position: relative; margin-left: 170px; padding: 0 0 28px 30px; border-left: 2px solid var(--line); }
+.job:last-child { padding-bottom: 0; }
+.job::before { content: ''; position: absolute; left: -8px; top: 6px; width: 14px; height: 14px; border-radius: 50%; background: #9dbdf3; }
+.job.current::before { background: var(--blue); }
+.dates { position: absolute; left: -172px; top: 2px; font-size: 16px; color: #55657f; }
+.job li { margin-top: 5px; }
+
+.project, .columns { margin-top: 40px; padding-top: 36px; border-top: 1px solid var(--line); }
+.project h2 { margin-bottom: 12px; }
+.project p { margin-top: 4px; max-width: 42em; }
+.columns { display: grid; grid-template-columns: 1fr 1fr; gap: 36px 48px; }
+dt { font-weight: 600; color: var(--navy); }
+dd + dt { margin-top: 12px; }
+
+@media (max-width: 700px) {
+  .wrap { padding: 0 22px; }
+  header { padding: 40px 0 36px; }
+  .job { margin-left: 7px; padding-left: 24px; }
+  .dates { position: static; margin: 2px 0 6px; }
+  .columns { grid-template-columns: 1fr; }
+}
