@@ -15,6 +15,20 @@ canvas { display: block; }
 .intro h1 { margin: 0; font-size: 40px; line-height: 1; color: #fff; }
 .intro .role { margin: 6px 0 12px; font-size: 18px; color: #12e6ff; }
 .intro p { margin: 0; font-size: 15px; line-height: 1.45; }
+.intro .cv {
+  pointer-events: auto; /* the rest of the intro lets drags through */
+  display: inline-block;
+  padding: 8px 14px;
+  border: 1px solid #12e6ff;
+  background: #070914;
+  color: #fff;
+  font-size: 16px;
+  text-decoration: none;
+}
+.intro .cv:hover { background: #07303d; }
+@media (max-width: 700px) {
+  .intro .cv { position: fixed; left: 32px; bottom: 28px; } /* clear of the truck's sign */
+}
 
 /* Name shown next to the mouse when it is over a station */
 .station-label {

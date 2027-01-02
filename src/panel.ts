@@ -49,6 +49,10 @@ export function createPanel(onClose: () => void, onNext: (station: Station) => v
       link.target = '_blank';
       link.rel = 'noopener';
     }
+    if (station.link) {
+      const link = add('a', station.link.text, 'button') as HTMLAnchorElement;
+      link.href = station.link.href;
+    }
 
     let main: HTMLElement | undefined;
     if (step >= 0) {

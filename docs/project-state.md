@@ -1,42 +1,29 @@
-# Project state: v0.1 (2026-12-28)
+# Project state: v0.3 (2027-01-02)
 
 ## Live
-- https://lliebenberg93-lab.github.io/barracks/ (box room, orbit controls)
-- Repo: https://github.com/lliebenberg93-lab/barracks (public). Tag: v0.1
+- Site: https://lliebenberg93-lab.github.io/barracks/ (3D truck) and `/cv.html` (plain CV)
+- Tags: v0.1 box room, v0.2 truck, v0.3 order story and plain CV
 
-## Stack
-Vite 8 + TypeScript + Three.js. Blender 5.2 LTS -> GLB. GitHub Actions builds on every push; deploys to Pages only from main. Linear team LEO tracks tickets.
+## What it does
+A visitor orders one of three pizzas and the camera follows it through the kitchen, one pipeline step at a time, in about 38 seconds. The data is simulated. A tour at the end explains each station. Full plan: `docs/plan.md`.
 
-## Structure
-- src/main.ts, src/style.css: viewer (scene, camera, lights, GLTFLoader, OrbitControls)
-- public/models/room.glb: exported scene (loaded via import.meta.env.BASE_URL)
-- blender/room.blend, blender/practice.blend: sources (LFS)
-- docs/: conventions.md, decisions.md, project-state.md
-- vite.config.ts: base '/barracks/'
-- .github/workflows/build.yml: build + deploy
-
-## Conventions (see docs/conventions.md)
-- Names: obj_<name> interactive, furn_<name> furniture, shell_<name> room shell, mat_<name> materials.
-- 1 Blender unit = 1 m. Scale 1 and rotation 0 applied on every object. Origin at the base.
-- Export: glTF Binary, +Y up, modifiers applied, no cameras/lights, Draco off.
-- Branch per ticket (name contains the ticket ID). Commits: feat:/fix:/docs:/chore:/ci: plus (LEO-n).
-
-## Scene
-- Box room 4 x 3 x 2.5 m, floor at Z=0, open wall faces +Z in Three.js.
-- Placeholders: obj_controller (-1, 0, 0), obj_window (0, 1.49, 1) on back wall.
-- Camera starts (0, 1.6, 5), target (0, 1, 0). Zoom 2.5-6, azimuth +/-60 degrees, no pan.
-
-## Object registry
-None yet (arrives with the interaction milestone).
+## Files
+- `index.html`, `src/main.ts`: the 3D page
+- `cv.html`, `src/cv.css`: the plain CV. No JavaScript. `public/Leonard-Liebenberg-CV.pdf` is the download; change both together
+- `src/stations.ts`: the 12 stations: text, status, camera view
+- `src/hover.ts`, `src/panel.ts`, `src/focus.ts`: hover and click, side panel and tour, camera moves
+- `src/pizzas.ts`, `src/parts.ts`, `src/steps.ts`, `src/story.ts`, `src/bubble.ts`: the menu, moving parts, story steps, the run itself, text bubbles
+- `src/wetRoad.ts`: reflecting puddles
+- `blender/truck_neon.blend`: source. Collection `truck_export` goes to `public/models/truck.glb` (2.5 MB, cap 3 MB)
 
 ## Decisions
-- Public repo (required for free Pages). LFS for .blend/.glb/textures; watch the 1 GB/month bandwidth.
-- Pages base path /barracks/; model path uses BASE_URL.
-- CI deploys only from main.
+- No phone number on the site or in its PDF
+- No prices on the menu. `item_id` is per kind of pizza, not per order
+- The ticket rail is empty and the courier out of sight until an order is placed
 
-## Lessons
-- After each merge: git switch main && git pull && git log --oneline -3 to confirm the code landed before closing a ticket.
-- In Blender, check the mode in the header before every key press.
+## Known gaps
+- Evidence column in `docs/stations.md` is still TODO (LEO-109)
+- Every pipeline step says "Planned"; there is no backend yet
 
 ## Next
-Decide scene: bedroom vs parcel hub vs restaurant kitchen (LEO-98), then rewrite M4.
+Stage 2: build the real pipeline, one station at a time.
